@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sri Lanka Prayer Times</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-top">
+      <div class="title">
+        <h1>Sri Lanka Prayer Times</h1>
+        <p>ACJU / Karachi (18° / 18°) &bull; UTC+5:30</p>
+      </div>
+      <div class="clock-box">
+        <div class="clock-label">SL Time</div>
+        <div id="liveClock">--:--:--</div>
+      </div>
+    </div>
+
+    <div class="next-box">
+      <div>
+        <div class="next-label">Next Prayer</div>
+        <div id="nextPrayerName">--</div>
+      </div>
+      <div style="text-align: right;">
+        <div class="next-label">Remaining</div>
+        <div id="nextPrayerCountdown">--:--:--</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="card">
+      <label for="zoneSelect">Select ACJU Zone / District</label>
+      <select id="zoneSelect"></select>
+    </div>
+
+    <div class="card">
+      <div class="section-title">Today's Prayer Times</div>
+      <div id="prayerList" class="prayer-list"></div>
+    </div>
+
+    <div class="card">
+      <div class="controls-row">
+        <label class="toggle-label">
+          <input type="checkbox" id="adhanToggle" checked />
+          Enable Adhan Alerts
+        </label>
+        <div class="btn-group">
+          <button id="themeBtn" class="btn btn-outline" type="button">Theme</button>
+        </div>
+      </div>
+
+      <div class="section-title">Per-Prayer Audio</div>
+      <div id="audioSelectors" class="prayer-list"></div>
+    </div>
+
+    <div class="footer">
+      Times sync automatically with background notifications &amp; Adhan.
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

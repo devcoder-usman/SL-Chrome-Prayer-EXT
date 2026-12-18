@@ -1,0 +1,272 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 390px;
+  max-height: 590px;
+  overflow-y: auto;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #f8f6f0;
+  color: #1e293b;
+  font-size: 13px;
+}
+
+body.dark {
+  background: #0f172a;
+  color: #f1f5f9;
+}
+
+.header {
+  background: linear-gradient(135deg, #0b3b24 0%, #0f5132 55%, #146c43 100%);
+  color: #ffffff;
+  padding: 14px 16px;
+  border-bottom: 2px solid #c9a227;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.title h1 {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.title p {
+  font-size: 11px;
+  opacity: 0.85;
+}
+
+.clock-box {
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  padding: 5px 10px;
+  text-align: right;
+}
+
+.clock-label {
+  font-size: 9px;
+  text-transform: uppercase;
+  color: #e6c866;
+  font-weight: 600;
+}
+
+#liveClock {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.next-box {
+  margin-top: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(201, 162, 39, 0.45);
+  border-radius: 10px;
+  padding: 9px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.next-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+#nextPrayerName {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+#nextPrayerCountdown {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 15px;
+  font-weight: 700;
+  color: #e6c866;
+}
+
+main {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card {
+  background: #fffdf8;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+body.dark .card {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+.section-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #0f5132;
+  margin-bottom: 8px;
+}
+
+body.dark .section-title {
+  color: #e6c866;
+}
+
+label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: #475569;
+}
+
+body.dark label {
+  color: #cbd5e1;
+}
+
+select {
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 12px;
+}
+
+body.dark select {
+  background: #0f172a;
+  color: #f1f5f9;
+  border-color: #475569;
+}
+
+.controls-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.btn-group {
+  display: flex;
+  gap: 6px;
+}
+
+.btn {
+  padding: 6px 10px;
+  border-radius: 7px;
+  border: none;
+  background: #0f5132;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #146c43;
+}
+
+.btn-outline {
+  background: transparent;
+  color: #0f5132;
+  border: 1px solid #0f5132;
+}
+
+body.dark .btn-outline {
+  color: #e6c866;
+  border-color: #e6c866;
+}
+
+.prayer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.prayer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: #f1f5f9;
+}
+
+body.dark .prayer-row {
+  background: #0f172a;
+}
+
+.prayer-row.active {
+  background: rgba(15, 81, 50, 0.14);
+  border: 1px solid #0f5132;
+  font-weight: 700;
+}
+
+body.dark .prayer-row.active {
+  background: rgba(201, 162, 39, 0.16);
+  border: 1px solid #c9a227;
+}
+
+.prayer-time {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.audio-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #f1f5f9;
+}
+
+body.dark .audio-row {
+  background: #0f172a;
+}
+
+.audio-row span {
+  font-weight: 600;
+  min-width: 66px;
+}
+
+.audio-row select {
+  flex: 1;
+  padding: 5px 8px;
+  font-size: 11px;
+}
+
+.footer {
+  text-align: center;
+  font-size: 10px;
+  color: #64748b;
+  padding-bottom: 4px;
+}

@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Sri Lanka Prayer Times (ACJU)",
+  "version": "1.1.0",
+  "description": "Offline prayer times calculator for Sri Lanka (all 13 ACJU zones) with per-prayer Adhan alerts.",
+  "action": {
+    "default_popup": "index.html",
+    "default_title": "Sri Lanka Prayer Times"
+  },
+  "icons": {
+    "128": "icon.png"
+  },
+  "permissions": [
+    "alarms",
+    "notifications",
+    "storage",
+    "offscreen"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
