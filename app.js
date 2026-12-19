@@ -95,6 +95,25 @@ const nextCountdownEl = document.getElementById("nextPrayerCountdown");
 let todayPrayers = {};
 let prayerSounds = { ...DEFAULT_PRAYER_SOUNDS };
 let previewAudio = null;
+let previewBtn = null; // button whose Adhan is currently playing
+
+const PLAY_ICON = '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+const STOP_ICON = '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg>';
+
+function setPreviewButton(btn, playing) {
+  const label = `${playing ? "Stop" : "Play"} ${btn.dataset.prayer} Adhan`;
+  btn.innerHTML = playing ? STOP_ICON : PLAY_ICON;
+  btn.title = label;
+  btn.setAttribute("aria-label", label);
+  btn.classList.toggle("playing", playing);
+}
+
+function stopPreview() {
+  if (previewAudio) previewAudio.pause();
+  if (previewBtn) setPreviewButton(previewBtn, false);
+  previewAudio = null;
+  previewBtn = null;
+}
 
 ZONES.forEach((z) => {
   const opt = document.createElement("option");
@@ -173,7 +192,7 @@ function renderAudioSelectors() {
       <div class="audio-row">
         <span>${prayer}</span>
         <select data-prayer="${prayer}">${optionsHtml}</select>
-        <button class="btn test-prayer-btn" type="button" data-prayer="${prayer}">Test</button>
+        <button class="btn test-prayer-btn" type="button" data-prayer="${prayer}"></button>
       </div>
     `;
   }).join("");
@@ -186,20 +205,30 @@ function renderAudioSelectors() {
     });
   });
 
-  // Play that specific prayer's selected audio
+  // Play that specific prayer's selected audio; click again to stop
   audioSelectorsEl.querySelectorAll(".test-prayer-btn").forEach((btn) => {
-    btn.addEventListener("click", (e) => {
-      const prayer = e.target.dataset.prayer;
-      const file = prayerSounds[prayer];
+    setPreviewButton(btn, false);
+    btn.addEventListener("click", () => {
+      const wasPlaying = previewBtn === btn;
+      stopPreview();
+      if (wasPlaying) return;
 
-      if (previewAudio) {
-        previewAudio.pause();
-        previewAudio.currentTime = 0;
-      }
-
+      const file = prayerSounds[btn.dataset.prayer];
       if (!file) return; // "Notification Only" selected
-      previewAudio = new Audio(chrome.runtime.getURL(file));
-      previewAudio.play().catch((err) => console.error("Audio error:", err));
+
+      const audio = new Audio(chrome.runtime.getURL(file));
+      previewAudio = audio;
+      previewBtn = btn;
+      setPreviewButton(btn, true);
+
+      audio.addEventListener("ended", () => {
+        if (previewAudio === audio) stopPreview();
+      });
+      audio.play().catch((err) => {
+        if (previewAudio !== audio) return; // stopped before it started
+        console.error("Audio error:", err);
+        stopPreview();
+      });
     });
   });
 }
