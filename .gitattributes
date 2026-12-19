@@ -1,0 +1,7 @@
+# Left out of the Chrome Web Store ZIP made with "git archive"
+.gitattributes export-ignore
+design export-ignore
+# No confirmed permission to distribute these recordings
+audio/Adhan?by?Ahmad?al-Nafees.mp3 export-ignore
+audio/Adhan?by?Mansour?Al-Zahrani.mp3 export-ignore
+audio/Adhan?from?Dubai*.mp3 export-ignore

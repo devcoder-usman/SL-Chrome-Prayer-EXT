@@ -1,4 +1,7 @@
+importScripts("prayer-tables.js", "common.js");
+
 const ALARM_NAME = "checkPrayerTime";
+const GRACE_MINUTES = 2; // still alert if an alarm fires slightly late
 
 chrome.runtime.onInstalled.addListener(() => {
   chrome.alarms.create(ALARM_NAME, { periodInMinutes: 1 });
@@ -12,35 +15,38 @@ chrome.alarms.onAlarm.addListener(async (alarm) => {
   if (alarm.name !== ALARM_NAME) return;
 
   const data = await chrome.storage.local.get([
-    "todayPrayers",
+    "zoneId",
     "lastNotified",
     "adhanEnabled",
     "prayerSounds"
   ]);
 
-  if (!data.todayPrayers) return;
+  if (!data.zoneId) return; // popup not opened yet, so no zone chosen
 
-  const now = new Date();
-  const currentHHMM = now.toTimeString().slice(0, 5);
+  const now = sriLankaNow();
+  const nowMinutes = now.getUTCHours() * 60 + now.getUTCMinutes();
+  const times = getPrayerTimes(data.zoneId, now);
 
-  for (const [prayer, time] of Object.entries(data.todayPrayers)) {
-    const notifyKey = `${now.toDateString()}-${prayer}`;
+  for (const [prayer, minutes] of Object.entries(times)) {
+    const late = nowMinutes - minutes;
+    if (late < 0 || late > GRACE_MINUTES) continue;
 
-    if (time === currentHHMM && data.lastNotified !== notifyKey) {
-      chrome.notifications.create({
-        type: "basic",
-        iconUrl: "icon.png",
-        title: `Time for ${prayer}`,
-        message: `It is now ${time} (Sri Lanka Time).`
-      });
+    const notifyKey = `${now.toISOString().slice(0, 10)}-${prayer}`;
+    if (data.lastNotified === notifyKey) continue;
 
-      await chrome.storage.local.set({ lastNotified: notifyKey });
+    await chrome.storage.local.set({ lastNotified: notifyKey });
 
-      if (data.adhanEnabled !== false) {
-        const soundFile = data.prayerSounds?.[prayer] || "audio/standard-adhan.mp3";
-        if (soundFile) {
-          await playBackgroundAdhan(chrome.runtime.getURL(soundFile));
-        }
+    chrome.notifications.create({
+      type: "basic",
+      iconUrl: "icons/icon128.png",
+      title: `Time for ${prayer}`,
+      message: `${prayer} is at ${formatMinutes(minutes)} (Sri Lanka Time).`
+    });
+
+    if (data.adhanEnabled !== false) {
+      const soundFile = resolveSound(data.prayerSounds?.[prayer]);
+      if (soundFile) {
+        await playBackgroundAdhan(chrome.runtime.getURL(soundFile));
       }
     }
   }
